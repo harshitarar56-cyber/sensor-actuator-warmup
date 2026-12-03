@@ -1,0 +1,3 @@
+# Never commit real environment or firmware credentials.
+.env
+firmware/secrets.h

@@ -1,0 +1,29 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    command: >-
+      sh -c 'mosquitto_passwd -b -c /mosquitto/data/passwordfile "$$MQTT_USER" "$$MQTT_PASSWORD" && exec mosquitto -c /mosquitto/config/mosquitto.conf'
+    env_file: .env
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+    restart: unless-stopped
+
+  dashboard:
+    build: ./dashboard
+    environment:
+      MQTT_URL: mqtt://mosquitto:1883
+      MQTT_TOPIC: home/sensor/ldr
+      MQTT_USER: ${MQTT_USER:?Set MQTT_USER in .env}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?Set MQTT_PASSWORD in .env}
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mosquitto
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:

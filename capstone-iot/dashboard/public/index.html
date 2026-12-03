@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32 LDR Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">IoT CAPSTONE</p><h1>Light sensor</h1></div>
+      <div id="connection" class="status">Connecting…</div>
+    </header>
+    <section class="card latest-card" aria-live="polite">
+      <p class="eyebrow">LATEST READING</p>
+      <div class="reading-line"><strong id="reading">—</strong><span> / 4095 ADC</span></div>
+      <p id="meta">Waiting for a device message</p>
+      <div class="meter"><div id="meter-fill"></div></div>
+    </section>
+    <section class="card">
+      <div class="section-heading"><h2>Recent readings</h2><span>up to 50 · live</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Received</th><th>Sequence</th><th>ADC</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+    <footer>ESP32 → MQTT → dashboard · History is held in memory and resets when the dashboard restarts.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

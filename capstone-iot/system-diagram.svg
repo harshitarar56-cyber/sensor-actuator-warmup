@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="title desc">
+<title id="title">IoT capstone system diagram</title>
+<desc id="desc">An ESP32 reads an LDR voltage divider and sends readings by authenticated MQTT over Wi-Fi to a Mosquitto broker. A browser dashboard receives them from a Node.js server using MQTT and server-sent events.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:20px;font-weight:bold}.label{font-size:15px}.small{font-size:13px}.box{fill:#fff;stroke:#375477;stroke-width:2}.line{fill:none;stroke:#3d6c9e;stroke-width:3;marker-end:url(#arrow)}.dashed{stroke-dasharray:8 6}</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3d6c9e"/></marker></defs>
+<rect width="1000" height="470" fill="#f2f5fa"/>
+<text x="500" y="42" text-anchor="middle" class="title">ESP32 sensor → MQTT → human-readable dashboard</text>
+<rect x="40" y="125" width="250" height="210" rx="16" class="box"/>
+<text x="165" y="160" text-anchor="middle" class="title">Sensor device</text>
+<text x="65" y="195" class="label">LDR + 10 kΩ divider</text>
+<text x="65" y="220" class="small">3V3 → LDR → ADC GPIO34</text>
+<text x="65" y="241" class="small">→ resistor → GND</text>
+<text x="65" y="279" class="label">ESP32</text>
+<text x="65" y="304" class="small">5 s sampling · RAM queue (48)</text>
+<text x="65" y="324" class="small">Wi-Fi/MQTT reconnect · USB power</text>
+<rect x="375" y="125" width="250" height="210" rx="16" class="box"/>
+<text x="500" y="160" text-anchor="middle" class="title">Local network host</text>
+<rect x="405" y="184" width="190" height="55" rx="10" fill="#e7f2ff" stroke="#375477"/>
+<text x="500" y="208" text-anchor="middle" class="label">Mosquitto MQTT</text>
+<text x="500" y="228" text-anchor="middle" class="small">password auth · persistence</text>
+<rect x="405" y="257" width="190" height="55" rx="10" fill="#e7f7ee" stroke="#375477"/>
+<text x="500" y="281" text-anchor="middle" class="label">Node.js dashboard</text>
+<text x="500" y="301" text-anchor="middle" class="small">MQTT subscriber · SSE API</text>
+<rect x="710" y="165" width="250" height="140" rx="16" class="box"/>
+<text x="835" y="201" text-anchor="middle" class="title">Person's browser</text>
+<text x="835" y="235" text-anchor="middle" class="label">Live value + trend table</text>
+<text x="835" y="261" text-anchor="middle" class="small">freshness and broker status</text>
+<path d="M290 220 H370" class="line"/>
+<text x="330" y="205" text-anchor="middle" class="small">Wi-Fi / MQTT</text>
+<path d="M500 240 V252" class="line"/>
+<path d="M600 285 H705" class="line"/>
+<text x="650" y="270" text-anchor="middle" class="small">HTTP / SSE</text>
+<text x="500" y="392" text-anchor="middle" class="small">Credentials are locally configured and git-ignored; MQTT is LAN-only by firewall convention.</text>
+<text x="500" y="417" text-anchor="middle" class="small">Broker persistence retains latest message; device queue is volatile RAM and best-effort QoS 0.</text>
+</svg>
