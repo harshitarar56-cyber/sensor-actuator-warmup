@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-labelledby="title desc">
+  <title id="title">Arduino Uno LDR and LED wiring diagram</title>
+  <desc id="desc">An LDR and 10 kilo-ohm resistor form a voltage divider from 5 volts to ground with A0 connected at their junction. A PWM pin D9 drives an LED through a 220 ohm resistor to ground.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #172033; }
+    .label { font-size: 17px; font-weight: bold; }
+    .small { font-size: 14px; }
+    .wire { fill: none; stroke: #253858; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .red { stroke: #d33; }
+    .green { stroke: #26834a; }
+    .blue { stroke: #2874bd; }
+    .part { fill: #fff; stroke: #253858; stroke-width: 3; }
+  </style>
+  <rect x="30" y="30" width="330" height="420" rx="18" fill="#e9f0fa" stroke="#345" stroke-width="3"/>
+  <text x="195" y="68" text-anchor="middle" class="label">Arduino Uno</text>
+  <text x="65" y="130" class="label">5V</text>
+  <text x="65" y="235" class="label">A0</text>
+  <text x="65" y="385" class="label">GND</text>
+  <text x="285" y="235" class="label">D9 (PWM)</text>
+  <circle cx="300" cy="125" r="8" fill="#d33"/>
+  <circle cx="300" cy="230" r="8" fill="#2874bd"/>
+  <circle cx="300" cy="380" r="8" fill="#253858"/>
+  <circle cx="90" cy="125" r="8" fill="#d33"/>
+  <circle cx="90" cy="230" r="8" fill="#2874bd"/>
+  <circle cx="90" cy="380" r="8" fill="#253858"/>
+
+  <text x="520" y="75" text-anchor="middle" class="label">LDR voltage divider</text>
+  <path d="M90 125 H450" class="wire red"/>
+  <rect x="450" y="105" width="110" height="40" rx="10" class="part"/>
+  <text x="505" y="131" text-anchor="middle" class="small">LDR</text>
+  <path d="M560 125 H680 V230 H90" class="wire blue"/>
+  <circle cx="680" cy="230" r="7" fill="#2874bd"/>
+  <path d="M680 230 V285" class="wire"/>
+  <rect x="660" y="285" width="40" height="75" rx="5" class="part"/>
+  <text x="715" y="327" class="small">10 kΩ</text>
+  <path d="M680 360 V380 H90" class="wire"/>
+  <text x="470" y="195" class="small">junction to A0</text>
+
+  <text x="520" y="75" text-anchor="middle" class="label" dx="260" dy="0">LED output</text>
+  <path d="M300 230 H430 V430 H500" class="wire green"/>
+  <rect x="500" y="410" width="90" height="40" rx="5" class="part"/>
+  <text x="545" y="436" text-anchor="middle" class="small">220 Ω</text>
+  <path d="M590 430 H635" class="wire green"/>
+  <polygon points="635,415 675,430 635,445" fill="#f5c542" stroke="#253858" stroke-width="3"/>
+  <line x1="680" y1="412" x2="680" y2="448" stroke="#253858" stroke-width="4"/>
+  <text x="650" y="475" text-anchor="middle" class="small">LED (anode → cathode)</text>
+  <path d="M680 448 V380" class="wire"/>
+  <text x="275" y="280" class="small">D9 drives LED through resistor</text>
+</svg>
